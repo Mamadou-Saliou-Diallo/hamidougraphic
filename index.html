@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Concept Graphique</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/lucide/dist/lucide.min.js"></script>
+  <style>
+    body {
+      background: linear-gradient(to bottom right, #f8fafc, #dbeafe);
+      font-family: 'Segoe UI', sans-serif;
+    }
+    header {
+      background: linear-gradient(to right, #2563eb, #4f46e5);
+    }
+    header a.btn {
+      transition: 0.3s;
+    }
+    header a.btn:hover {
+      background-color: #dbeafe;
+    }
+    .hero h2 {
+      color: #1e293b;
+    }
+    .hero p {
+      color: #475569;
+    }
+    .service-card {
+      background: #fff;
+      border-radius: 1rem;
+      padding: 2rem;
+      transition: all 0.3s;
+      text-align: center;
+    }
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    }
+    .form-section {
+      background: linear-gradient(to bottom right, #f1f5f9, #e0f2fe);
+      padding: 2rem;
+      border-radius: 1rem;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    .form-control:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 0.25rem rgba(37,99,235,0.25);
+    }
+    .btn-primary {
+      background: linear-gradient(to right, #2563eb, #4f46e5);
+      border: none;
+      transition: 0.3s;
+    }
+    .btn-primary:hover {
+      background: linear-gradient(to right, #1e40af, #4338ca);
+    }
+    /* QR Code */
+    .qr-code {
+      width: 200px;
+      height: 200px;
+      margin: 0 auto;
+      border: 4px solid #2563eb;
+      padding: 8px;
+      border-radius: 12px;
+      background: #fff;
+      display: block;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .qr-code:hover {
+      transform: scale(1.1);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    }
+    footer {
+      background-color: #111827;
+      color: #cbd5e1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="text-white p-4 shadow-lg d-flex justify-content-between align-items-center">
+    <div class="d-flex align-items-center gap-3">
+      <i data-lucide="palette" width="40" height="40"></i>
+      <div>
+        <h1 class="h3 mb-0">Concept Graphique</h1>
+        <small>Votre partenaire créatif</small>
+      </div>
+    </div>
+    <a href="#contact" class="btn btn-light text-primary fw-bold">Demander un devis</a>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero text-center py-5 container">
+    <h2 class="display-5 fw-bold mb-3">Donnez vie à votre image de marque</h2>
+    <p class="lead mb-4">Nous créons des supports de communication impactants pour les PME : Flyers, cartes de visite, affiches et sérigraphie de qualité professionnelle.</p>
+    <div class="d-flex justify-content-center gap-3">
+      <a href="#services" class="btn btn-primary">Nos Services</a>
+      <a href="#contact" class="btn btn-outline-primary">Obtenir un devis</a>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="py-5 container">
+    <h2 class="text-center mb-5">Nos Services</h2>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3">
+        <div class="service-card">
+          <div class="fs-1 mb-3">📄</div>
+          <h5 class="fw-bold">Flyers</h5>
+          <p>Créez des flyers percutants pour promouvoir vos événements, produits ou services</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="service-card">
+          <div class="fs-1 mb-3">💼</div>
+          <h5 class="fw-bold">Cartes de Visite</h5>
+          <p>Des cartes professionnelles qui marquent les esprits et reflètent votre identité</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="service-card">
+          <div class="fs-1 mb-3">🎨</div>
+          <h5 class="fw-bold">Affiches</h5>
+          <p>Affiches publicitaires grand format pour maximiser votre visibilité</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="service-card">
+          <div class="fs-1 mb-3">👕</div>
+          <h5 class="fw-bold">Sérigraphie</h5>
+          <p>Impression textile de qualité pour vos vêtements et supports personnalisés</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Form Section -->
+  <section id="contact" class="py-5">
+    <div class="container" style="max-width:800px;">
+      <h2 class="text-center mb-4">Demandez votre devis gratuit</h2>
+      <p class="text-center mb-4">Remplissez le formulaire ci-dessous et nous vous répondrons rapidement</p>
+
+      <div id="form-message" class="alert alert-success text-center d-none">Merci pour votre demande ! Nous vous contacterons bientôt.</div>
+
+      <form id="contactForm" class="form-section">
+        <div class="row g-3 mb-3">
+          <div class="col-md-6">
+            <input type="text" class="form-control" placeholder="Nom complet *" name="nom" required>
+          </div>
+          <div class="col-md-6">
+            <input type="text" class="form-control" placeholder="Entreprise *" name="entreprise" required>
+          </div>
+        </div>
+        <div class="row g-3 mb-3">
+          <div class="col-md-6">
+            <input type="email" class="form-control" placeholder="Email *" name="email" required>
+          </div>
+          <div class="col-md-6">
+            <input type="tel" class="form-control" placeholder="Téléphone *" name="telephone" required>
+          </div>
+        </div>
+        <div class="mb-3">
+          <select class="form-select" name="service" required>
+            <option value="">Sélectionnez un service *</option>
+            <option value="flyers">Flyers</option>
+            <option value="cartes">Cartes de visite</option>
+            <option value="affiches">Affiches</option>
+            <option value="serigraphie">Sérigraphie</option>
+            <option value="plusieurs">Plusieurs services</option>
+          </select>
+        </div>
+        <div class="mb-3">
+          <textarea class="form-control" name="description" rows="5" placeholder="Description de votre projet *" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary w-100">Envoyer ma demande</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- QR Code Section -->
+  <section class="text-center py-5 bg-light">
+    <h3>Scannez pour accéder au site</h3>
+    <p>Visitez conceptgraphique.sn</p>
+    <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://conceptgraphique.sn/" alt="QR Code Concept Graphique" class="qr-code">
+  </section>
+
+  <!-- Contact Info Section -->
+  <section class="py-5 container text-center">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <i data-lucide="phone" width="40" height="40"></i>
+        <h5> Téléphone</h5>
+        <p>+221 77 575 54 44</p>
+      </div>
+      <div class="col-md-4">
+        <i data-lucide="mail" width="40" height="40"></i>
+        <h5> Email</h5>
+        <p>conceptgraphique@gmail.com</p>
+      </div>
+      <div class="col-md-4">
+        <i data-lucide="map-pin" width="40" height="40"></i>
+        <h5> Adresse</h5>
+        <p>Dakar, Sénégal</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-4 text-center">
+    <div class="mb-2"><i data-lucide="palette" width="24" height="24"></i> Concept Graphique</div>
+    <small>© 2025 Concept Graphique. Tous droits réservés.</small>
+  </footer>
+
+  <script>
+    lucide.replace(); // Active les icônes Lucide
+
+    const form = document.getElementById('contactForm');
+    const message = document.getElementById('form-message');
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      message.classList.remove('d-none');
+      form.reset();
+      setTimeout(()=> { message.classList.add('d-none'); }, 5000);
+    });
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
